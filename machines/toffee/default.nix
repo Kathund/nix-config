@@ -21,7 +21,6 @@
     stdenv.cc.cc
     glib
     cups
-    alsa-lib
     freetype
     cairo
     gtk3
@@ -34,6 +33,8 @@
     libXxf86vm
     zlib
     libGL
+
+    libreoffice
   ];
 
   programs.nix-ld = {

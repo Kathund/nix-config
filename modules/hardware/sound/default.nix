@@ -2,6 +2,7 @@
   config,
   lib,
   username,
+  pkgs,
   ...
 }:
 let
@@ -16,6 +17,11 @@ in
   imports = [ ./pipeweaver.nix ];
 
   config = lib.mkIf cfg.enable {
+    environment.systemPackages = with pkgs; [
+      openal
+      libpulseaudio
+      alsa-lib
+    ];
     services.pipewire = {
       enable = true;
       alsa = {
