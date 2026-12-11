@@ -53,6 +53,26 @@
         "type": "github"
       }
     },
+    "dix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796632939,
+        "narHash": "sha256-1XHq8EXSfFsXHP22gkjFP+TuNCaOgSkcrrEV9wy5zvY=",
+        "owner": "manic-systems",
+        "repo": "dix",
+        "rev": "bff7fe8bf7c5a0a9ea537235548252d885587c45",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "dix",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -490,6 +510,26 @@
         "type": "github"
       }
     },
+    "nh": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796923519,
+        "narHash": "sha256-nWhle4awlRLpZNuRTjfIQrbaALmeZ+gGRRwyj3sxkvU=",
+        "owner": "nix-community",
+        "repo": "nh",
+        "rev": "83dd54a7ca29ee8f3fe3076fe76fd3cb061bdcdf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nh",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796087880,
@@ -625,16 +665,39 @@
         "type": "github"
       }
     },
+    "rom": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796858929,
+        "narHash": "sha256-A23ZEz77HnPHnYzdsN7r6pfCSb7WiBEHC9dayXeZ+DU=",
+        "owner": "manic-systems",
+        "repo": "rom",
+        "rev": "f6e3d3dae901f539f40f63beac89b27e68f708e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "rom",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
+        "dix": "dix",
         "home-manager": "home-manager",
         "hyprcap": "hyprcap",
         "hyprland": "hyprland",
+        "nh": "nh",
         "nixpkgs": "nixpkgs",
         "nvf": "nvf",
         "oneclient": "oneclient",
         "prismlauncher": "prismlauncher",
+        "rom": "rom",
         "spicetify-nix": "spicetify-nix",
         "treefmt-nix": "treefmt-nix",
         "vicinae": "vicinae",

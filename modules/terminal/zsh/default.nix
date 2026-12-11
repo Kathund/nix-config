@@ -25,8 +25,8 @@ in
         shellAliases = {
           ll = "ls -l";
           ls = "ls --color";
-          update = "sudo nixos-rebuild switch --flake ${config.modules.configPath}#${machine}";
-          update-boot = "sudo nixos-rebuild boot --flake ${config.modules.configPath}#${machine}";
+          update = "nh os switch ${config.modules.configPath}#${machine}";
+          update-boot = "nh os boot ${config.modules.configPath}#${machine}";
           hm-check = "journalctl -xeu home-manager-${username}.service";
           hm-clean = "rm ~/.gtkrc-2.0 ~/.config/mimeapps.list";
           mclogs-upload = "${config.modules.configPath}/modules/terminal/zsh/scripts/mclogs-upload.sh";

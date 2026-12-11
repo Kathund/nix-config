@@ -3,6 +3,7 @@
   inputs,
   lib,
   username,
+  pkgs,
   ...
 }:
 let
@@ -19,9 +20,33 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    programs.nvf.settings.vim.languages.${program} = lib.mkIf cfg.nvf {
-      enable = true;
-      format.type = [ "nixfmt" ];
+    nix = {
+      optimise = {
+        automatic = true;
+        dates = [ "weekly" ];
+      };
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        auto-optimise-store = true;
+      };
+    };
+    programs = {
+      nvf.settings.vim.languages.${program} = lib.mkIf cfg.nvf {
+        enable = true;
+        format.type = [ "nixfmt" ];
+      };
+      nh = {
+        enable = true;
+        clean = {
+          enable = true;
+          extraArgs = "--keep-since 30d --keep 20";
+        };
+        flake = config.modules.configPath;
+        package = inputs.nh.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      };
     };
     home-manager.users.${username} = { pkgs, ... }: {
       programs = {
@@ -35,6 +60,8 @@ in
         compose2nix
         hydra-check
         nix-tree
+        inputs.dix.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.rom.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
       nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     };
