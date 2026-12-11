@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  program = "qbittorrent";
+  program = "uptime-kuma";
   cfg = config.modules.homelab.${program};
 in
 {
@@ -15,8 +15,8 @@ in
   config = lib.mkIf cfg.enable {
     services.${program} = {
       enable = true;
-      openFirewall = true;
-      webuiPort = cfg.port;
+      settings.UPTIME_KUMA_PORT = toString cfg.port;
     };
+    systemd.services.uptime-kuma.serviceConfig.SupplementaryGroups = [ "docker" ];
   };
 }

@@ -1,7 +1,9 @@
 {
   imports = [
+    ./docker.nix
     ./mongodb.nix
     ./pm2.nix
-    ./qbittorrent.nix
+    ./postgresql.nix
+    ./uptime-kuma.nix
   ];
 }

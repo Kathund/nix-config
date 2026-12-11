@@ -4,6 +4,12 @@
     ./modules.nix
   ];
 
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/sda";
+    useOSProber = true;
+  };
+
   users.motd = ''
      ____                      _           _ _    _______
     / ___| _ __   _____      _| |__   __ _| | |  / /___ /
@@ -13,10 +19,8 @@
   '';
 
   networking.firewall.allowedTCPPorts = [
-    80
-    5555
-    27017
-    32464
-    44361
+    5555 # api proxy
+    11552 # out of your element
+    27017 # mongo
   ];
 }
